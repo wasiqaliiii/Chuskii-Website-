@@ -1,0 +1,20 @@
+import { fieldNotes } from "../lib/field-notes";
+import styles from "../styles/FieldNotes.module.css";
+export default function BrewNavigation({ slug }) {
+  return (
+    <nav aria-label="Beyond the Brew guides" className={styles.brewNav}>
+      <a href="/beyond-the-brew/" aria-current={!slug ? "page" : undefined}>
+        Beyond the Brew
+      </a>
+      {Object.entries(fieldNotes).map(([id, g]) => (
+        <a
+          key={id}
+          href={"/beyond-the-brew/" + id + "/"}
+          aria-current={id === slug ? "page" : undefined}
+        >
+          {g.title}
+        </a>
+      ))}
+    </nav>
+  );
+}

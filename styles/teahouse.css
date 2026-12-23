@@ -1,0 +1,297 @@
+:root {
+  --wine: #642d2c;
+  --cream: #fff8e9;
+  --gold-ink: #efd0a2;
+}
+.announce {
+  background: #153e37;
+}
+.header {
+  background: #fffaf0;
+}
+.collection {
+  padding-block: clamp(38px, 4.3vw, 72px) clamp(50px, 6vw, 95px);
+}
+.shelf-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  margin: 0 0 25px;
+}
+.shelf-intro h1,
+.shelf-intro h2,
+.shelf-intro p {
+  margin: 0;
+}
+.shelf-intro p {
+  font-size: 0.94rem;
+}
+.tea-cards article {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.tea-cards .photo {
+  border-radius: 4px;
+  aspect-ratio: 1.18;
+}
+.tea-cards .card-copy {
+  padding: 19px 0 0;
+}
+.shelf-actions {
+  padding-top: 14px;
+}
+.tea-cards .shelf-actions .cta {
+  border-radius: 6px;
+}
+.tea-cards .blend-details {
+  margin-top: 12px;
+}
+.garden-section {
+  background: color-mix(in srgb, var(--blend-wash) 65%, #fffbef);
+  transition: background-color 0.4s;
+}
+.garden-section .garden-layout {
+  border: 0;
+  border-radius: 3px;
+  background: #fffaf0;
+}
+.garden-image {
+  overflow: hidden;
+}
+.garden-image img {
+  opacity: 0;
+  transition: opacity 0.44s ease;
+  object-fit: cover;
+}
+.garden-image img.active-herb {
+  opacity: 1;
+}
+.garden-info h3,
+.garden-heading .eyebrow {
+  color: var(--blend-colour);
+}
+.garden-section .herb-options button[aria-pressed="true"] {
+  background: var(--blend-colour);
+  border-color: var(--blend-colour);
+}
+.herb-scene {
+  animation: read-in 0.28s ease-out;
+}
+@keyframes read-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.kettle-art {
+  border-radius: 3px;
+}
+@media (max-width: 700px) {
+  .shelf-intro {
+    display: block;
+    margin-bottom: 20px;
+  }
+  .shelf-intro p {
+    margin-top: 9px;
+  }
+  .tea-cards {
+    gap: 34px;
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+.panel[open] {
+  animation: none;
+  transform: translateX(0);
+  transition: transform 0.27s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+@starting-style {
+  .panel[open] {
+    transform: translateX(100%);
+  }
+}
+.panel[open][data-closing="true"] {
+  transform: translateX(100%);
+  transition-duration: 0.18s;
+}
+.panel::backdrop {
+  background: rgb(9 31 24 / 65%);
+}
+.panel[open]::backdrop {
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+@starting-style {
+  .panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+.panel[open][data-closing="true"]::backdrop {
+  opacity: 0;
+}
+.garden-section {
+  position: relative;
+}
+.garden-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  background: var(--paper);
+  mask: url(/art/vapour-bank.webp) center/100% 100% no-repeat;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .garden-section::before {
+      animation: mist-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    @keyframes mist-lift {
+      from {
+        opacity: 0.95;
+        transform: rotate(180deg) scaleY(1.3);
+      }
+      to {
+        opacity: 0.25;
+        transform: rotate(180deg) scaleY(0.55);
+      }
+    }
+  }
+}
+.basket-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #fffaf0;
+  overflow: hidden;
+  width: min(480px, 100%);
+}
+.basket-drawer .panel-top,
+.basket-title {
+  background: #103a34;
+  color: #fff0cf;
+  padding-inline: clamp(20px, 4vw, 32px);
+  flex: none;
+}
+.basket-drawer .panel-top {
+  border: 0;
+  padding-top: 18px;
+  padding-bottom: 0;
+}
+.basket-drawer .panel-top .eyebrow {
+  color: #edc38c;
+  letter-spacing: 0.13em;
+}
+.basket-drawer .round {
+  color: #ffe5b5;
+  border-color: #d7bb815b;
+}
+.basket-title {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  padding-block: 13px 27px;
+}
+.basket-title:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: url(/art/border.svg) center / 55px 11px repeat-x;
+}
+.basket-title h2 {
+  margin: 0;
+  line-height: 1.1;
+  font-size: 3.2rem;
+}
+.basket-title em {
+  color: #f0bf79;
+}
+.basket-title > span {
+  color: #e6d4b7;
+  font-size: 0.88rem;
+}
+.basket-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5px clamp(18px, 4vw, 32px);
+}
+.basket-body .cart-lines li {
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  padding: 18px 0;
+  gap: 13px;
+}
+.basket-body img {
+  width: 74px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 14px 14px 5px 5px;
+}
+.basket-body .cart-lines li div > a {
+  font: 700 1.2rem/1.1 var(--display);
+}
+.basket-body .cart-lines li > strong {
+  align-self: start;
+  color: #21483c;
+}
+.basket-body .remove-line {
+  font-size: 0.75rem;
+}
+.basket-footer {
+  flex: none;
+  padding: 15px clamp(18px, 4vw, 32px) max(15px, env(safe-area-inset-bottom));
+  background: #f7edd8;
+  border-top: 1px solid #d4c5a6;
+  text-align: center;
+}
+.basket-footer .subtotal {
+  margin: 0 0 7px;
+  font-size: 1.08rem;
+}
+.basket-footer .cart-note {
+  margin: 0 0 13px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+.basket-footer .bag-checkout {
+  justify-content: center;
+  background: #173f36;
+}
+.basket-footer .text-link {
+  font-size: 0.82rem;
+  margin-top: 10px;
+}
+.basket-empty {
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  padding: 30px;
+  text-align: center;
+}
+.basket-empty > svg {
+  color: #a95337;
+}
+@media (max-height: 520px) {
+  .basket-drawer[open] {
+    overflow: auto;
+  }
+  .basket-body,
+  .basket-footer {
+    flex: none;
+  }
+  .basket-body {
+    overflow: visible;
+  }
+}

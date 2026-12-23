@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chuskii-tea-atelier.shapedoasis.chatgpt.site/sitemap.xml

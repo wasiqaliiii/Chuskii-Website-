@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "refresh-hibiscus",
+    "name": "Refresh Hibiscus Tea",
+    "kind": "Hibiscus",
+    "image": "refresh",
+    "color": "#923b49",
+    "tint": "#f4dedb",
+    "notes": "Bright, tart, ruby-red.",
+    "description": "Hibiscus gives this cup its deep ruby colour and tangy, floral taste. Lemongrass adds a citrus lift, with tulsi for a green, herbal finish. Try it warm or pour it over ice.",
+    "ingredients": [
+      "Hibiscus",
+      "Lemongrass",
+      "Tulsi"
+    ],
+    "moment": "Afternoon breaks and study sessions",
+    "packs": [
+      [
+        6,
+        350
+      ],
+      [
+        14,
+        600
+      ],
+      [
+        20,
+        860
+      ]
+    ]
+  },
+  {
+    "slug": "pakhair-peshawar",
+    "name": "Pakhair Peshawar Tea",
+    "kind": "Qehwa",
+    "image": "pakhair",
+    "color": "#235b4e",
+    "tint": "#dfe8d8",
+    "notes": "Fragrant qehwa for good company.",
+    "description": "Inspired by the qehwa traditions of Peshawar, this blend brings jasmine and lemongrass to a warm cup of qehwa. Put the kettle on when guests arrive, or when a conversation should go on a little longer.",
+    "ingredients": [
+      "Qehwa",
+      "Lemongrass",
+      "Jasmine"
+    ],
+    "moment": "Hosting guests and long conversations",
+    "packs": [
+      [
+        6,
+        350
+      ],
+      [
+        14,
+        600
+      ],
+      [
+        20,
+        860
+      ]
+    ]
+  },
+  {
+    "slug": "calm-chamomile",
+    "name": "Calm Chamomile Tea",
+    "kind": "Chamomile",
+    "image": "calm",
+    "color": "#6a527a",
+    "tint": "#e9e0ec",
+    "notes": "Soft, floral, slow.",
+    "description": "Chamomile, lemongrass and lavender make a mellow, floral cup with a light citrus edge. Brew one when the day gets quieter and you finally have a chapter to yourself.",
+    "ingredients": [
+      "Chamomile",
+      "Lemongrass",
+      "Lavender"
+    ],
+    "moment": "Quiet evenings with a good book",
+    "packs": [
+      [
+        6,
+        350
+      ],
+      [
+        14,
+        600
+      ],
+      [
+        20,
+        860
+      ]
+    ]
+  }
+]

@@ -1,0 +1,498 @@
+:root {
+  --paper: #fffcf4;
+  --ink: #193d2b;
+  --rust: #923e37;
+  --line: #dcd6bf;
+}
+.header {
+  background: #fffdf4;
+}
+.announce {
+  background: #243f2a;
+  color: #ffedcd;
+}
+.announce b {
+  color: #f4b94e;
+}
+.nav {
+  height: 76px;
+}
+.desktop-nav a {
+  font-weight: 400;
+  font-size: 1rem;
+}
+.bag-button {
+  background: transparent;
+  border-color: #c3c6ac;
+}
+.campaign {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f7e7be;
+}
+.campaign-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+}
+.campaign-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+  transform: translate3d(var(--photo-pan, 0px), 0, 0) scale(1.012);
+  transition: transform 0.4s ease-out;
+}
+.campaign:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 247, 219, 0.97),
+    rgba(255, 246, 216, 0.87) 20%,
+    rgba(255, 246, 216, 0.62) 33%,
+    transparent 56%
+  );
+  pointer-events: none;
+}
+.campaign-shell {
+  min-height: clamp(445px, 36vw, 590px);
+  display: flex;
+  align-items: center;
+}
+.campaign-copy {
+  padding: 46px 0 55px;
+  width: 45%;
+  max-width: 510px;
+}
+.campaign-copy .eyebrow {
+  color: #6a4426;
+  font-size: 0.77rem;
+  letter-spacing: 0.14em;
+}
+.campaign-copy h1 {
+  font-size: clamp(5.8rem, 7.8vw, 8.35rem);
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+  margin: 23px 0 22px;
+}
+.campaign-copy h1 em {
+  color: #8e3832;
+}
+.campaign-copy > p {
+  max-width: 365px;
+  font-size: clamp(1rem, 1.3vw, 1.22rem);
+  line-height: 1.48;
+  color: #394633;
+}
+.campaign-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 25px;
+}
+.campaign-actions .cta {
+  background: #254b2c;
+  border-color: #254b2c;
+}
+.campaign-actions .text-link {
+  color: #26452a;
+}
+.tea-ribbon {
+  background: #f5e9c8;
+  border-block: 1px solid #dfcf9f;
+}
+.ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 53px;
+  gap: 12px;
+}
+.ribbon-inner > span {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.91rem;
+  font-weight: 700;
+}
+.ribbon-inner > svg,
+.ribbon-inner span > svg {
+  color: #8a5b30;
+}
+.collection {
+  padding-block: 48px 68px;
+}
+.shelf-intro,
+.garden-heading {
+  text-align: center;
+}
+.shelf-intro .eyebrow,
+.garden-heading .eyebrow {
+  justify-content: center;
+}
+.shelf-intro h1,
+.shelf-intro h2,
+.garden-heading h2 {
+  font-size: clamp(3.15rem, 4.4vw, 4.85rem);
+  margin: 10px 0 9px;
+}
+.shelf-intro p {
+  color: #52614f;
+  margin-bottom: 27px;
+}
+.tea-cards {
+  gap: 22px;
+}
+.tea-cards article {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--tone) 20%, #fffbf2);
+  background: color-mix(in srgb, var(--tint) 35%, #fffcf4);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.tea-cards .photo {
+  aspect-ratio: 1.35;
+  border: 0;
+  border-radius: 0;
+  background: var(--tint);
+}
+.tea-cards .card-copy {
+  padding: 20px 21px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.shelf-kind {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--tone);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.tea-cards .card-copy h3 {
+  font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+  color: var(--tone);
+}
+.tea-cards .card-copy p {
+  margin: 8px 0 15px;
+}
+.shelf-actions {
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, var(--tone) 21%, transparent);
+}
+.shelf-actions legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.shelf-actions .pack-options {
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.shelf-actions .pack-options button {
+  font-size: 0.83rem;
+  min-height: 33px;
+  padding: 4px 11px;
+  border-color: color-mix(in srgb, var(--tone) 30%, #fff);
+}
+.shelf-actions .pack-options [aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--tone);
+  color: var(--tone);
+  box-shadow: none;
+  font-weight: 700;
+}
+.shelf-actions .cta {
+  width: 100%;
+  border-color: var(--tone);
+  background: var(--tone);
+  min-height: 42px;
+  padding: 9px 12px;
+}
+.blend-details {
+  align-self: center;
+  margin-top: 13px;
+  font-size: 0.85rem;
+}
+.garden-section {
+  padding-block: 55px 69px;
+  background: #e9efdd;
+  scroll-margin-top: 0;
+}
+.garden-heading {
+  margin-bottom: 27px;
+}
+.garden-heading .eyebrow {
+  color: #3d5d30;
+}
+.garden-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1050px;
+  margin: auto;
+  background: #f8faef;
+  border: 1px solid #cdd8bf;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.garden-image {
+  min-height: 320px;
+  position: relative;
+}
+.garden-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.garden-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(22px, 3.2vw, 46px);
+}
+.herb-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.herb-options button {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-radius: 30px;
+  border: 1px solid #b7c7a8;
+}
+.herb-options button[aria-pressed="true"] {
+  background: #294b2e;
+  border-color: #294b2e;
+  color: white;
+}
+.garden-info h3 {
+  font-size: clamp(2.1rem, 3.6vw, 3.5rem);
+  margin-bottom: 13px;
+}
+.garden-info p,
+.kettle-grid p,
+.product-botanical p {
+  max-width: 46ch;
+  line-height: 1.65;
+  color: #485541;
+}
+.garden-info .text-link,
+.kettle-grid .text-link {
+  margin-top: 19px;
+}
+.kettle-story {
+  background: #f9edd6;
+  padding-block: 52px;
+}
+.kettle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(35px, 6vw, 95px);
+}
+.kettle-art {
+  border-radius: 50% 50% 8px 8px;
+  overflow: hidden;
+}
+.kettle-art img {
+  width: 100%;
+  height: auto;
+}
+.kettle-grid h2 {
+  margin: 16px 0;
+}
+.product-botanical {
+  border: 1px solid #d4dbcb;
+  border-radius: 15px;
+  background: #eef2e4;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(150px, 0.48fr) 1.52fr;
+  align-items: center;
+  gap: 35px;
+  margin: 24px 0;
+}
+.product-botanical img {
+  width: 100%;
+  height: 100%;
+  max-height: 230px;
+  object-fit: cover;
+}
+.product-botanical > div {
+  padding: 20px 28px 20px 0;
+}
+.product-botanical h2 {
+  font-size: clamp(1.85rem, 3vw, 3rem);
+  margin: 10px 0;
+}
+@media (max-width: 950px) {
+  .tea-cards {
+    gap: 14px;
+  }
+  .tea-cards .card-copy {
+    padding: 15px;
+  }
+  .campaign-copy {
+    width: 48%;
+  }
+  .campaign-copy h1 {
+    font-size: clamp(4.7rem, 9vw, 6rem);
+  }
+}
+@media (max-width: 700px) {
+  .nav {
+    height: 62px;
+  }
+  .campaign {
+    display: flex;
+    flex-direction: column;
+    background: #faf0d4;
+  }
+  .campaign:before {
+    display: none;
+  }
+  .campaign-photo {
+    position: relative;
+    z-index: 0;
+    order: 2;
+    height: clamp(220px, 64vw, 345px);
+    flex-shrink: 0;
+  }
+  .campaign-photo img {
+    object-fit: cover;
+    object-position: 50% 55%;
+    transform: none;
+  }
+  .campaign-shell {
+    min-height: 0;
+    order: 1;
+  }
+  .campaign-copy {
+    width: 100%;
+    max-width: 510px;
+    padding: 28px 0 22px;
+  }
+  .campaign-copy h1 {
+    font-size: clamp(3.4rem, 12.3vw, 5.7rem);
+    margin: 13px 0 12px;
+    line-height: 0.98;
+    white-space: nowrap;
+  }
+  .campaign-copy h1 br {
+    display: none;
+  }
+  .campaign-copy .eyebrow {
+    font-size: 0.72rem;
+  }
+  .campaign-copy > p {
+    max-width: 38ch;
+    font-size: 1rem;
+  }
+  .campaign-actions {
+    margin-top: 17px;
+    gap: 19px;
+  }
+  .ribbon-inner {
+    width: 96%;
+    min-height: 54px;
+    gap: 5px;
+  }
+  .ribbon-inner > span {
+    font-size: 0.72rem;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+  .ribbon-inner span > svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ribbon-inner > svg {
+    width: 8px;
+  }
+  .collection {
+    padding: 35px 0 42px;
+  }
+  .shelf-intro h1,
+  .shelf-intro h2,
+  .garden-heading h2 {
+    font-size: clamp(2.7rem, 9vw, 3.6rem);
+  }
+  .shelf-intro p {
+    margin-bottom: 20px;
+  }
+  .tea-cards {
+    gap: 22px;
+  }
+  .tea-cards .card-copy {
+    padding: 18px;
+  }
+  .tea-cards .card-copy h3 {
+    font-size: 2.2rem;
+  }
+  .garden-section,
+  .kettle-story {
+    padding: 37px 0;
+  }
+  .garden-layout,
+  .kettle-grid {
+    grid-template-columns: 1fr;
+  }
+  .garden-image {
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+  .garden-info {
+    padding: 21px;
+  }
+  .herb-options {
+    margin-bottom: 18px;
+  }
+  .kettle-grid {
+    gap: 22px;
+  }
+  .kettle-art {
+    max-width: 430px;
+  }
+  .product-botanical {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .product-botanical img {
+    height: 180px;
+  }
+  .product-botanical > div {
+    padding: 20px;
+  }
+}
+@media (max-width: 350px) {
+  .campaign-copy h1 {
+    font-size: 3.15rem;
+  }
+  .campaign-actions .cta {
+    padding-inline: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-photo img {
+    transform: none;
+    transition: none;
+  }
+}
