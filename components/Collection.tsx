@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState } from "react";
 import products from "../lib/products.json";
 import { money } from "../lib/site";
@@ -76,25 +77,25 @@ export function Collection({ standalone = false }) {
       <div className="cards tea-cards">
         {products.map((p, i) => (
           <article key={p.slug} style={{ "--tone": p.color, "--tint": p.tint }}>
-            <a className="photo" href={"/blends/" + p.slug + "/"}>
+            <Link className="photo" href={"/blends/" + p.slug + "/"}>
               <ProductImage p={p} eager={standalone && i === 0} />
-            </a>
+            </Link>
             <div className="card-copy">
               <div className="shelf-kind">
                 <Flower size={14} color={p.color} />
                 {p.kind}
               </div>
               <h3>
-                <a href={"/blends/" + p.slug + "/"}>{p.name}</a>
+                <Link href={"/blends/" + p.slug + "/"}>{p.name}</Link>
               </h3>
               <p>{p.notes}</p>
               <ProductActions product={p} compact />
-              <a
+              <Link
                 className="text-link blend-details"
                 href={"/blends/" + p.slug + "/"}
               >
                 View {p.name} details
-              </a>
+              </Link>
             </div>
           </article>
         ))}

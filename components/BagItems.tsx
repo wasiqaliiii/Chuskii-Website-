@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getVariant, maxQuantity } from "../lib/bag";
 import { money } from "../lib/site";
 import { Icon } from "./Ornaments";
@@ -16,9 +17,9 @@ export default function BagItems({ bag, update }) {
               height="76"
             />
             <div>
-              <a href={"/blends/" + p.slug + "/"}>
+              <Link href={"/blends/" + p.slug + "/"}>
                 <b>{p.name}</b>
-              </a>
+              </Link>
               <small>
                 {r.size} tea bags · {money(price)}
               </small>

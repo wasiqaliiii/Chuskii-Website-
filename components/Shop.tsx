@@ -12,12 +12,12 @@ export const useShop = () => useContext(ShopContext);
 const STORAGE = "chuskii-shopping-bag-v1";
 export function Brand() {
   return (
-    <a className="brand" href="/" aria-label="Chuskii home">
+    <Link className="brand" href="/" aria-label="Chuskii home">
       <img src="/art/logo-nav.webp" width="50" height="50" alt="" />
       <span>
         Chuskii<span className="brand-period">.</span>
       </span>
-    </a>
+    </Link>
   );
 }
 const links = [
@@ -37,6 +37,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
   const router = useRouter();
+  useEffect(() => {
+    const dismiss = () => { setPanel(""); setClosing(false); };
+    router.events.on("routeChangeComplete", dismiss);
+    return () => router.events.off("routeChangeComplete", dismiss);
+  }, [router.events]);
   const home = router.pathname === "/";
   const marker = useRef(null);
   const [pinned, setPinned] = useState(false);
@@ -141,13 +146,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <Brand />
           <nav className="desktop-nav" aria-label="Primary">
             {primaryLinks.map(([t, h]) => (
-              <a
+              <Link
                 key={h}
                 aria-current={router.asPath === h ? "page" : undefined}
                 href={h}
               >
                 {t}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3">
@@ -177,11 +182,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <p>Rooted in Pakistani qehwa. Made for right now.</p>
           <nav aria-label="Footer">
             {links.map(([t, h]) => (
-              <a key={h} href={h}>
+              <Link key={h} href={h}>
                 {t}
-              </a>
+              </Link>
             ))}
-            <a href="/brew-guide/#faq">FAQs</a>
+            <Link href="/brew-guide/#faq">FAQs</Link>
           </nav>
         </div>
         <div className="shell site-credit">Powered by <a href="https://caelionyxsystems.com">Caelionyx Systems (Pvt.) Ltd.</a></div>
@@ -222,9 +227,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <h2 id="dialog-title">Explore Chuskii.</h2>
             <nav className="menu-list">
               {links.map(([t, h]) => (
-                <a href={h} key={h} onClick={() => setPanel("")}>
+                <Link href={h} key={h} onClick={() => setPanel("")}>
                   {t}
-                </a>
+                </Link>
               ))}
             </nav>
           </>
@@ -234,7 +239,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <p>What kind of moment is it?</p>
             <div className="finder-list">
               {products.map((p, i) => (
-                <a href={"/blends/" + p.slug + "/"} key={p.slug}>
+                <Link href={"/blends/" + p.slug + "/"} key={p.slug}>
                   <Flower size={29} color={p.color} />
                   <span>
                     <b>
@@ -250,7 +255,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       {p.name}
                     </small>
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
           </>
@@ -294,9 +299,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <div className="empty basket-empty">
                 <Icon type="cup" size={48} />
                 <p>Your bag is waiting for its first blend.</p>
-                <a className="cta" href="/blends/">
+                <Link className="cta" href="/blends/">
                   Explore the blends
-                </a>
+                </Link>
               </div>
             )}
           </>

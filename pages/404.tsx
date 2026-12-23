@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Seo from "../components/Seo";
 export default function NotFound() {
   return (
@@ -11,9 +12,9 @@ export default function NotFound() {
       <h1>
         Back to the <em>tea shelf.</em>
       </h1>
-      <a className="cta" href="/blends/">
+      <Link className="cta" href="/blends/">
         Explore the blends
-      </a>
+      </Link>
     </div>
   );
 }

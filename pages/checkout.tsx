@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import { useShop } from "../components/Shop";
@@ -178,9 +179,9 @@ export default function Checkout() {
           <section className={styles.empty}>
             <Icon type="bag" size={34} />
             <h2>Your bag is empty.</h2>
-            <a className="cta" href="/blends/">
+            <Link className="cta" href="/blends/">
               Shop the teas
-            </a>
+            </Link>
           </section>
         ) : (
           <form

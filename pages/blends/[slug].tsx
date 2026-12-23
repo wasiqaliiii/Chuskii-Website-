@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Seo from "../../components/Seo";
 import { botanicals } from "../../lib/botanicals";
 import products from "../../lib/products.json";
@@ -45,9 +46,9 @@ export default function Product({ p }) {
         schema={schema}
       />
       <div className="shell detail-shell">
-        <a className="text-link back" href="/blends/">
+        <Link className="text-link back" href="/blends/">
           All tea blends
-        </a>
+        </Link>
         <section className="detail">
           <div className="detail-photo">
             <ProductImage p={p} eager />
@@ -74,7 +75,7 @@ export default function Product({ p }) {
           <section>
             <h2>Ingredients</h2>
             <p>{p.ingredients.join(" · ")}</p>
- <a className="text-link" href={"/beyond-the-brew/"+p.slug+"/"}>Read the blend field notes</a>
+ <Link className="text-link" href={"/beyond-the-brew/"+p.slug+"/"}>Read the blend field notes</Link>
             <p>No artificial flavouring or preservatives.</p>
           </section>
           <section>
@@ -85,9 +86,9 @@ export default function Product({ p }) {
           <section>
             <h2>How to brew</h2>
             <p>One bag, hot water, four minutes. Lift out the bag and sip.</p>
-            <a className="text-link" href="/brew-guide/">
+            <Link className="text-link" href="/brew-guide/">
               Brew guide
-            </a>
+            </Link>
           </section>
         </div>
         <section className="product-botanical">
@@ -109,13 +110,13 @@ export default function Product({ p }) {
           {products
             .filter((x) => x.slug !== p.slug)
             .map((x) => (
-              <a
+              <Link
                 className="text-link"
                 href={"/blends/" + x.slug + "/"}
                 key={x.slug}
               >
                 {x.name}
-              </a>
+              </Link>
             ))}
         </div>
       </div>

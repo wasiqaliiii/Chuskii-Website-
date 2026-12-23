@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BrewNavigation from "../../components/BrewNavigation";
 import { useState } from "react";
 import Seo from "../../components/Seo";
@@ -139,24 +140,24 @@ export default function Guide({ slug }) {
             lift the bag out.
           </p>
         </div>
-        <a className="cta" href={"/blends/" + slug + "/"}>
+        <Link className="cta" href={"/blends/" + slug + "/"}>
           Shop {g.title}
-        </a>
-        <a className="text-link" href="/brew-guide/">
+        </Link>
+        <Link className="text-link" href="/brew-guide/">
           Brew timer
-        </a>
+        </Link>
       </section>
       <nav className={styles.more} aria-label="Other blend guides">
         {Object.entries(fieldNotes)
           .filter(([key]) => key !== slug)
           .map(([key, note]) => (
-            <a
+            <Link
               className="text-link"
               key={key}
               href={"/beyond-the-brew/" + key + "/"}
             >
               {note.title} field notes
-            </a>
+            </Link>
           ))}
       </nav>
     </article>

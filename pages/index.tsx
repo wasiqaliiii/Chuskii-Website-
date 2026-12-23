@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Head from "next/head";
 import Seo from "../components/Seo";
 import { Flower, Icon } from "../components/Ornaments";
@@ -41,7 +42,7 @@ export default function Home() {
       </Head>
       <Teahouse />
       <Collection />
-      <section className="shell gift-feature"><img src="/art/gifting.webp" alt="Three Chuskii blends in kraft gift pouches" loading="lazy"/><div><span className="eyebrow">Gifting</span><h2>A cup for someone else.</h2><p>A small pouch of tea is an easy, thoughtful gift. Good for a birthday, an Eid visit, a thank-you, a host, a colleague, a friend from university, or a care package.</p><p>Pair Pakhair Peshawar for the host and Refresh for the friend who is always studying. Or send Calm to whoever has had a long week.</p><a className="cta" href="/blends/">Order a gift</a></div></section>
+      <section className="shell gift-feature"><img src="/art/gifting.webp" alt="Three Chuskii blends in kraft gift pouches" loading="lazy"/><div><span className="eyebrow">Gifting</span><h2>A cup for someone else.</h2><p>A small pouch of tea is an easy, thoughtful gift. Good for a birthday, an Eid visit, a thank-you, a host, a colleague, a friend from university, or a care package.</p><p>Pair Pakhair Peshawar for the host and Refresh for the friend who is always studying. Or send Calm to whoever has had a long week.</p><Link className="cta" href="/blends/">Order a gift</Link></div></section>
       <BotanicalGarden />
       <section className="shell home-brew">
         <Flower size={36} />
@@ -53,9 +54,9 @@ export default function Home() {
             Explore hibiscus colour, qehwa traditions and the flowers in a
             chamomile infusion.
           </p>
-          <a className="text-link" href="/beyond-the-brew/">
+          <Link className="text-link" href="/beyond-the-brew/">
             Read the blend guides
-          </a>
+          </Link>
         </div>
       </section>
       <section className="kettle-story">
@@ -84,9 +85,9 @@ export default function Home() {
               over 300 samples and a lot of conversations shaped the teas we
               brew today.
             </p>
-            <a className="text-link" href="/story/">
+            <Link className="text-link" href="/story/">
               Meet Shafaq and Zunairah
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -100,9 +101,9 @@ export default function Home() {
             Drop a tea bag in your cup, pour 200 ml of hot water and watch the colour come
             in.
           </p>
-          <a className="text-link" href="/brew-guide/">
+          <Link className="text-link" href="/brew-guide/">
             Brew guide and timer
-          </a>
+          </Link>
         </div>
       </section>
     </>

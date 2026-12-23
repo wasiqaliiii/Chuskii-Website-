@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useShop } from "./Shop";
 import { money } from "../lib/site";
@@ -198,7 +199,7 @@ export default function Teahouse() {
                   >
                     Add to bag
                   </button>
-                  <a href={"/blends/" + p.slug + "/"}>View blend</a>
+                  <Link href={"/blends/" + p.slug + "/"}>View blend</Link>
                 </div>
               </div>
             </div>

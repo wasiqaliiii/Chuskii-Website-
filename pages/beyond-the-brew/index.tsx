@@ -1,3 +1,4 @@
+import Link from "next/link";
 import BrewNavigation from "../../components/BrewNavigation";
 import Seo from "../../components/Seo";
 import { fieldNotes } from "../../lib/field-notes";
@@ -31,7 +32,7 @@ export default function Beyond() {
       <h2>Pick your cup</h2>
       <div className={styles.guides}>
         {Object.entries(fieldNotes).map(([slug, g]) => (
-          <a key={slug} href={"/beyond-the-brew/" + slug + "/"}>
+          <Link key={slug} href={"/beyond-the-brew/" + slug + "/"}>
             <img
               src={"/journal/cover-" + g.cover + ".webp"}
               alt=""
@@ -43,7 +44,7 @@ export default function Beyond() {
               <h2>{g.title}</h2>
               <p>{g.headline}</p>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
       <a

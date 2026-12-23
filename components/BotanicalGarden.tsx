@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState } from "react";
 import { botanicals } from "../lib/botanicals";
 import products from "../lib/products.json";
@@ -71,9 +72,9 @@ export default function BotanicalGarden() {
               <div className="herb-scene" key={herb.key}>
                 <h3>{herb.title}</h3>
                 <p>{herb.text}</p>
-                <a className="text-link" href={"/blends/" + blend.slug + "/"}>
+                <Link className="text-link" href={"/blends/" + blend.slug + "/"}>
                   Explore {blend.name}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
