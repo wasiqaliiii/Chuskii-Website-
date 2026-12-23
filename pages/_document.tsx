@@ -1,3 +1,4 @@
+import BrewingIntro from "../components/BrewingIntro";
 import { Html, Head, Main, NextScript } from "next/document";
 export default function Document() {
   return (
@@ -16,6 +17,7 @@ export default function Document() {
         <link rel="preload" href="/fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossOrigin="anonymous"/>
       </Head>
       <body>
+        <BrewingIntro />
         <Main />
         <NextScript />
       </body>

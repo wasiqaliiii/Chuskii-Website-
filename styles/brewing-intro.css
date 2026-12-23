@@ -1,0 +1,15 @@
+#brewing-intro:not([open]){display:none}
+#brewing-intro[open]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 43%,#fffaf0,#f3ebd9);color:#1b483a;overflow:hidden;animation:brew-reveal 5s linear both}
+#brewing-intro::backdrop{background:transparent}
+.brew-stage{text-align:center}.brew-stage svg{display:block;width:min(74vw,320px);height:auto;margin:auto}
+.brew-wordmark{font:700 clamp(36px,7vw,54px)/1.05 Georgia,serif;letter-spacing:-.065em}
+.brew-skip{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));right:max(24px,5vw);padding:10px 16px;border:1px solid #809387;border-radius:999px;font:inherit;background:transparent;color:inherit;cursor:pointer}
+.brew-fill{animation:brew-pour 2s ease-out both}.brew-stream{stroke-dasharray:130;animation:brew-stream 2s ease both}
+.brew-sachet{animation:brew-dip 4.6s ease-in-out both}.brew-bloom{transform-origin:158px 162px;animation:brew-bloom 2.4s 1.45s ease-out both}
+.brew-steam{animation:brew-steam 2.3s 2.05s ease-in-out both}
+@keyframes brew-pour{0%,10%{transform:translateY(90px)}100%{transform:translateY(0)}}
+@keyframes brew-stream{0%{stroke-dashoffset:130;opacity:0}12%{opacity:1}40%,75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-130;opacity:0}}
+@keyframes brew-dip{0%,19%{opacity:0;transform:translateY(-65px)}29%{opacity:1}50%,76%{transform:translateY(4px)}63%,100%{transform:translateY(-6px)}}
+@keyframes brew-bloom{from{opacity:0;transform:scale(.06)}to{opacity:.95;transform:scale(1.25)}}
+@keyframes brew-steam{0%{opacity:0;transform:translateY(12px)}35%,80%{opacity:.63}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes brew-reveal{0%,91%{opacity:1}100%{opacity:0}}
