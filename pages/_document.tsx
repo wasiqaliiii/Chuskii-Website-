@@ -3,7 +3,8 @@ export default function Document() {
   return (
     <Html lang="en-PK">
       <Head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.ico?v=2" />
+        <link rel="apple-touch-icon" href="/chuskii-icon.png" />
         <meta name="theme-color" content="#173e33" />
         <link
           rel="preload"

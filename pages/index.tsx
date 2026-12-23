@@ -76,12 +76,12 @@ export default function Home() {
               The Chuskii story
             </span>
             <h2>
-              From the food lab
+              From a project
               <br />
-              <em>to the tea shelf.</em>
+              <em>to a tea shelf.</em>
             </h2>
             <p>
-              It began in a food technology class in Pakistan. Three prototypes,
+              It began in a food bio-technology class in Pakistan. Three prototypes,
               over 300 samples and a lot of conversations shaped the teas we
               brew today.
             </p>

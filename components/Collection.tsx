@@ -37,14 +37,9 @@ export function ProductActions({ product: p, compact = false }: {product: Produc
 export function ProductImage({ p, eager = false }: {p: Product; eager?: boolean}) {
   return (
     <picture>
-      {!eager && (
-        <source
-          media="(max-width: 700px)"
-          type="image/avif"
-          srcSet={"/art/" + p.image + "-small.avif"}
-        />
-      )}
-      <source type="image/avif" srcSet={"/art/" + p.image + ".avif"} />
+      <source type="image/avif"
+        srcSet={`/art/${p.image}-small.avif 384w, /art/${p.image}.avif 724w`}
+        sizes="(max-width:640px) 92vw, (max-width:900px) 45vw, 390px" />
       <img
         src={"/art/" + p.image + ".webp"}
         srcSet={`/art/${p.image}-small.webp 384w, /art/${p.image}.webp 724w`}
