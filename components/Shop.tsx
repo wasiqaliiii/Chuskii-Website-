@@ -6,7 +6,8 @@ import BagItems from "./BagItems";
 import { money } from "../lib/site";
 import { Icon, Flower } from "./Ornaments";
 import products from "../lib/products.json";
-const ShopContext = createContext(null);
+import type { BagLine, ShopState } from "../lib/types";
+const ShopContext = createContext<ShopState | null>(null);
 export const useShop = () => useContext(ShopContext);
 const STORAGE = "chuskii-shopping-bag-v1";
 export function Brand() {
@@ -29,11 +30,11 @@ const links = [
   ["Brew guide", "/brew-guide/"],
 ];
 const primaryLinks = [["Shop teas", "/blends/"], ["Corporate Gifting", "/corporate-gifting/"], ["Our story", "/story/"], ["Events", "/events/"], ["Beyond the Brew", "/beyond-the-brew/"]];
-export function Layout({ children }) {
-  const [bag, setBag] = useState([]),
+export function Layout({ children }: { children: React.ReactNode }) {
+  const [bag, setBag] = useState<BagLine[]>([]),
     [ready, setReady] = useState(false),
     [panel, setPanel] = useState("");
-  const dialog = useRef(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
   const router = useRouter();
   const home = router.pathname === "/";

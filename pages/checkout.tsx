@@ -188,7 +188,7 @@ export default function Checkout() {
             className={styles.layout}
             onSubmit={checkout}
             onInput={(e) => {
-              e.target.setCustomValidity?.("");
+              if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) e.target.setCustomValidity("");
               setPrepared(null);
               setError("");
               setShowText(false);

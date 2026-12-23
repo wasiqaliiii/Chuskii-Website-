@@ -2,7 +2,8 @@ import products from "./products.json";
 import { getVariant } from "./bag";
 
 // Published invoice editions keep their original prices even after the shop changes.
-const originalEdition = [
+type InvoiceEdition = [name: string, slug: string, size: number, price: number][];
+const originalEdition: InvoiceEdition = [
   ["Refresh Hibiscus", "refresh-hibiscus", 6, 350],
   ["Refresh Hibiscus", "refresh-hibiscus", 14, 600],
   ["Pakhair Peshawar Qehwa", "pakhair-peshawar", 6, 300],
@@ -10,7 +11,7 @@ const originalEdition = [
   ["Pakhair Peshawar Qehwa", "pakhair-peshawar", 20, 700],
   ["Calm Chamomile", "calm-chamomile", 14, 600],
 ];
-const currentEdition = [
+const currentEdition: InvoiceEdition = [
   [
     "Refresh Hibiscus",
     "refresh-hibiscus",

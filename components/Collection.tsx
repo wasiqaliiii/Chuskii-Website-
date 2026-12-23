@@ -3,7 +3,8 @@ import products from "../lib/products.json";
 import { money } from "../lib/site";
 import { Icon, Flower } from "./Ornaments";
 import { useShop } from "./Shop";
-export function ProductActions({ product: p, compact = false }) {
+import type { Product } from "../lib/types";
+export function ProductActions({ product: p, compact = false }: {product: Product; compact?: boolean}) {
   const [size, setSize] = useState(p.packs[0][0]);
   const { add } = useShop();
   const price = p.packs.find(([n]) => n === size)[1];
@@ -32,7 +33,7 @@ export function ProductActions({ product: p, compact = false }) {
     </div>
   );
 }
-export function ProductImage({ p, eager = false }) {
+export function ProductImage({ p, eager = false }: {p: Product; eager?: boolean}) {
   return (
     <picture>
       {!eager && (

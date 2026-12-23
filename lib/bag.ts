@@ -1,14 +1,15 @@
 import { money } from "./site";
 import products from "./products.json";
+import type { BagLine } from "./types";
 export const maxQuantity = 99;
-export function getVariant(slug, size) {
+export function getVariant(slug: string, size: number) {
   const product = products.find((p) => p.slug === slug);
   const pack = product?.packs.find(([count]) => count === size);
   return pack ? { product, price: pack[1] } : null;
 }
-export function restoreBag(raw) {
+export function restoreBag(raw: unknown): BagLine[] {
   if (!Array.isArray(raw)) return [];
-  const bag = [];
+  const bag: BagLine[] = [];
   for (const row of raw) {
     if (
       !row ||
@@ -30,7 +31,7 @@ export function restoreBag(raw) {
   }
   return bag;
 }
-export function bagSubtotal(rows) {
+export function bagSubtotal(rows: BagLine[]) {
   return rows.reduce(
     (total, row) => total + getVariant(row.slug, row.size).price * row.qty,
     0,

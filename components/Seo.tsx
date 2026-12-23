@@ -6,7 +6,7 @@ export default function Seo({
   path = "/",
   image = "/art/hero-kettle.webp",
   schema,
-}) {
+}: {title: string; description: string; path?: string; image?: string; schema?: Record<string, unknown>}) {
   return (
     <Head>
       <title>{title}</title>

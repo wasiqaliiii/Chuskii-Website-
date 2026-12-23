@@ -212,7 +212,7 @@ export async function fillPdf(bytes, invoice, delivery) {
 }
 export async function makePdf(invoice, delivery) {
   const bytes = await fillPdf(await letterhead(), invoice, delivery);
-  return new File([bytes], invoice.number + ".pdf", {
+  return new File([new Uint8Array(bytes).buffer], invoice.number + ".pdf", {
     type: "application/pdf",
   });
 }
