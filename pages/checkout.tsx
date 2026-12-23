@@ -98,15 +98,20 @@ export default function Checkout() {
     const invoice =
       previous?.invoice || invoiceDetails(createInvoice(bag, delivery.name));
     const chat = whatsappOrderUrl(bag, delivery, invoice);
-    const fileSharing =
-      typeof navigator.share === "function" &&
-      navigator.canShare?.({
-        files: [
-          new File(["%PDF-1.7"], "invoice.pdf", { type: "application/pdf" }),
-        ],
-      });
-    if (!preview && chat && !fileSharing) {
-      window.open(chat, "_blank", "noopener,noreferrer");
+    if (!preview && !chat) {
+      setError("The store chat is unavailable. Please review your bag and try again.");
+      return;
+    }
+    let needsDirectNavigation = false;
+    if (!preview) {
+      // Open on the submit gesture before invoice generation consumes activation.
+      const tab = window.open("about:blank", "_blank");
+      if (tab) {
+        tab.opener = null;
+        tab.location.replace(chat);
+      } else {
+        needsDirectNavigation = true;
+      }
     }
     inFlight.current = true;
     setPending(true);
@@ -134,23 +139,11 @@ export default function Checkout() {
       setShowText(preview);
       if (!preview) {
         const { savePdf } = await import("../lib/invoice-pdf");
-        if (fileSharing) {
-          try {
-            await navigator.share({
-              files: [order.file],
-              text: order.message,
-              title: "Chuskii invoice " + order.number,
-            });
-          } catch (shareError) {
-            if (shareError.name !== "AbortError")
-              setError(
-                "Your invoice is ready. Tap Share PDF and order below, then choose WhatsApp.",
-              );
-          }
-        }
         savePdf(order.file);
+        if (needsDirectNavigation) window.location.assign(chat);
       }
     } catch {
+      if (needsDirectNavigation) window.location.assign(chat);
       setError(
         "We couldn’t prepare your invoice. Check your connection and try again.",
       );
@@ -291,9 +284,8 @@ export default function Checkout() {
                 {pending ? "Preparing PDF…" : "Checkout on WhatsApp"}
               </button>
               <p className={styles.hint}>
-                Choose WhatsApp and Chuskii (+92 326 4517526) to share the PDF
-                and order. If your device opens the chat directly, attach the
-                downloaded PDF.
+                Your invoice downloads and the store chat opens with your order.
+                Attach the PDF if needed, then tap Send in WhatsApp.
               </p>
               <button
                 type="submit"
@@ -328,8 +320,6 @@ export default function Checkout() {
                     {validOrder.chat && (
                       <a
                         href={validOrder.chat}
-                        target="_blank"
-                        rel="noreferrer"
                       >
                         Open WhatsApp again
                       </a>
